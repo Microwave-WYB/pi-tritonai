@@ -1,0 +1,16 @@
+{
+  "name": "pi-tritonai",
+  "version": "0.1.0",
+  "description": "pi model provider for the UCSD TritonAI API (unofficial)",
+  "license": "MIT",
+  "author": "Yibo Wei",
+  "type": "module",
+  "keywords": ["pi-package", "pi-extension", "tritonai", "ucsd"],
+  "files": ["index.ts", "README.md", "LICENSE"],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.0.0 <2.0.0"
+  },
+  "pi": {
+    "extensions": ["./index.ts"]
+  }
+}
