@@ -69,6 +69,9 @@ const FALLBACK_MODELS: ModelDef[] = [
 	},
 ];
 
+// api-heavy is a TritonAI alias that routes to DeepSeek.
+const isDeepSeek = (id: string) => id.startsWith("api-deepseek") || id === "api-heavy";
+
 async function fetchModels(): Promise<ModelDef[]> {
 	const response = await fetch(MODEL_HUB_URL, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
 	if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -88,7 +91,7 @@ async function fetchModels(): Promise<ModelDef[]> {
 				cacheRead: perMillion(m.deployment_pricing?.[0]?.costs?.cache_read_input_token_cost),
 				cacheWrite: 0,
 			},
-			...(m.model_group.startsWith("api-deepseek") && { thinkingLevelMap: DEEPSEEK_THINKING_LEVELS }),
+			...(isDeepSeek(m.model_group) && { thinkingLevelMap: DEEPSEEK_THINKING_LEVELS }),
 			contextWindow: m.max_input_tokens,
 			maxTokens: Math.min(m.max_output_tokens ?? MAX_OUTPUT_TOKENS, MAX_OUTPUT_TOKENS),
 		});
