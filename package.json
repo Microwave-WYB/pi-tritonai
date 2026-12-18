@@ -7,6 +7,14 @@
   "type": "module",
   "keywords": ["pi-package", "pi-extension", "tritonai", "ucsd"],
   "files": ["index.ts", "README.md", "LICENSE"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Microwave-WYB/pi-tritonai.git"
+  },
+  "homepage": "https://github.com/Microwave-WYB/pi-tritonai#readme",
+  "bugs": {
+    "url": "https://github.com/Microwave-WYB/pi-tritonai/issues"
+  },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": ">=1.0.0 <2.0.0"
   },
