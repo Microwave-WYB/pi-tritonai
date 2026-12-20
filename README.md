@@ -26,7 +26,9 @@ pi --model tritonai/api-deepseek-4.1-flash
 
 ## Models
 
-When pi starts, the extension reads the public model list (`GET /public/model_hub`, no key needed) and registers every model group that is self-hosted (`is_self_hosted`), has `mode: chat`, supports function calling and has a context of at least 32768 tokens. Context length, image input, reasoning support and prices come from that list. The output limit is capped at 32768 tokens. DeepSeek models (`api-deepseek*`) get a thinking-level mapping that TritonAI's DeepSeek accepts.
+When pi starts, the extension reads the public model list (`GET /public/model_hub`, no key needed) and registers every model group that is self-hosted (`is_self_hosted`), has `mode: chat`, supports function calling and has a context of at least 32768 tokens. Context length, image input, reasoning support and prices come from that list. The output limit is capped at 32768 tokens. DeepSeek models (`api-deepseek*`, `api-heavy`) expose only the thinking levels TritonAI accepts (`off`, `low`, `high`, `xhigh`, `max`).
+
+Set `TRITONAI_BASE_URL` to route chat requests through a local OpenAI-compatible proxy (defaults to `https://tritonai-api.ucsd.edu/v1`).
 
 If the list cannot be fetched within 5 seconds, the extension falls back to a built-in list with two models: `api-deepseek-4.1-flash` and `api-glm-5.3-flash`.
 

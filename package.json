@@ -1,6 +1,6 @@
 {
   "name": "pi-tritonai",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "pi model provider for the UCSD TritonAI API (unofficial)",
   "license": "MIT",
   "author": "Yibo Wei",

@@ -1,6 +1,6 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
-const BASE_URL = "https://tritonai-api.ucsd.edu/v1";
+const BASE_URL = process.env.TRITONAI_BASE_URL?.trim() || "https://tritonai-api.ucsd.edu/v1";
 const MODEL_HUB_URL = "https://tritonai-api.ucsd.edu/public/model_hub";
 const FETCH_TIMEOUT_MS = 5000;
 const MAX_OUTPUT_TOKENS = 32768;
@@ -13,7 +13,7 @@ type ModelDef = {
 	reasoning: boolean;
 	input: ("text" | "image")[];
 	cost: Cost;
-	thinkingLevelMap?: Record<string, string>;
+	thinkingLevelMap?: Record<string, string | null>;
 	contextWindow: number;
 	maxTokens: number;
 };
@@ -38,9 +38,9 @@ const MIN_CONTEXT_TOKENS = 32768;
 const perMillion = (perToken: number | null | undefined) => Math.round((perToken ?? 0) * 1e6 * 1e6) / 1e6;
 
 const DEEPSEEK_THINKING_LEVELS = {
-	minimal: "low",
+	minimal: null,
 	low: "low",
-	medium: "high",
+	medium: null,
 	high: "high",
 	xhigh: "xhigh",
 	max: "max",
