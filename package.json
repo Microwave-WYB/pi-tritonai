@@ -15,8 +15,18 @@
   "bugs": {
     "url": "https://github.com/Microwave-WYB/pi-tritonai/issues"
   },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": ">=1.0.0 <2.0.0"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "1.10.0",
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@types/node": "22.19.19",
+    "typescript": "5.9.3"
   },
   "pi": {
     "extensions": ["./index.ts"]
