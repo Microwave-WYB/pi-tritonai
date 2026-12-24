@@ -1,0 +1,20 @@
+[tools]
+node = "24.18.0"
+
+[tasks.install]
+description = "Install pinned dependencies"
+run = "npm ci --ignore-scripts"
+
+[tasks.typecheck]
+description = "Type-check the extension and its tests"
+depends = ["install"]
+run = "npm run typecheck"
+
+[tasks.test]
+description = "Run the unit tests"
+depends = ["install"]
+run = "npm test"
+
+[tasks.check]
+description = "Run every check"
+depends = ["typecheck", "test"]
